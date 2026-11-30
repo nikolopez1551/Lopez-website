@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 
+
 <body>
 
     <header>
@@ -93,6 +94,104 @@
             <p>Contact us: nikolopez960@gmail.com | Phone: +63 905 616 2133</p>
         </div>
     </footer>
+    <script>
+        (function () {
+            const orderSection = document.getElementById('order');
+            const orderBtn = orderSection ? orderSection.querySelector('.btn') : null;
+            const heroOrderBtn = document.querySelector('.hero .btn[href="#order"]');
+
+            if (orderSection && orderBtn && !document.getElementById('bakery-active-order')) {
+                const box = document.createElement('div');
+                box.className = 'bakery-order-box';
+                box.id = 'bakery-active-order';
+                box.innerHTML = `
+                    <div class="bakery-order-grid">
+                        <div class="bakery-order-field">
+                            <label for="bakery-flavor">Cheese Roll Option</label>
+                            <select id="bakery-flavor">
+                                <option value="Classic Cheese Rolls">Classic Cheese Rolls</option>
+                                <option value="Special Ube Cheese Roll">Special Ube Cheese Roll</option>
+                                <option value="Party Box Bundles">Party Box Bundles</option>
+                            </select>
+                        </div>
+                        <div class="bakery-order-field">
+                            <label for="bakery-qty">Box Quantity</label>
+                            <input type="number" id="bakery-qty" min="1" max="50" value="1">
+                        </div>
+                        <div class="bakery-order-field">
+                            <label for="bakery-schedule">Pickup / Delivery Time</label>
+                            <input type="text" id="bakery-schedule" placeholder="e.g., Today, 3:00 PM">
+                        </div>
+                    </div>
+                    <p class="bakery-order-summary" id="bakery-order-summary"></p>
+                `;
+                orderBtn.insertAdjacentElement('afterend', box);
+
+                const flavorSelect = document.getElementById('bakery-flavor');
+                const qtyInput = document.getElementById('bakery-qty');
+                const scheduleInput = document.getElementById('bakery-schedule');
+                const summaryText = document.getElementById('bakery-order-summary');
+
+                function refreshSummary() {
+                    const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+                    const timeSlot = scheduleInput.value.trim() || 'Preferred pickup/delivery time';
+                    summaryText.textContent = `Cheese Rollzs Order: ${qty}x ${flavorSelect.value} (${timeSlot}) — Click "Go to Contact Details" below to confirm.`;
+                }
+
+                flavorSelect.addEventListener('change', refreshSummary);
+                qtyInput.addEventListener('input', refreshSummary);
+                scheduleInput.addEventListener('input', refreshSummary);
+                refreshSummary();
+
+                orderBtn.addEventListener('click', function () {
+                    flavorSelect.focus();
+                });
+            }
+
+            if (heroOrderBtn) {
+                heroOrderBtn.addEventListener('click', function () {
+                    setTimeout(function () {
+                        const flavorSelect = document.getElementById('bakery-flavor');
+                        if (flavorSelect) {
+                            flavorSelect.focus();
+                        }
+                    }, 350);
+                });
+            }
+
+            const promoTexts = document.querySelectorAll('#promotions .card p');
+            if (promoTexts[0]) {
+                promoTexts[0].textContent = 'Get a bundle discount when you order 2 or more Party Box Bundles for birthdays, office sharing, or family events.';
+            }
+            if (promoTexts[1]) {
+                promoTexts[1].textContent = 'Special student and barkada pricing on select cheese roll packs during weekday afternoon batches.';
+            }
+
+            const contactLines = document.querySelectorAll('#contact .info-box p');
+            contactLines.forEach(function (line) {
+                if (line.textContent.includes('nikolopez960@gmail.com') && !line.querySelector('a')) {
+                    line.innerHTML = '<strong>Email:</strong> <a href="mailto:nikolopez960@gmail.com" class="bakery-contact-link">nikolopez960@gmail.com</a>';
+                }
+                if (line.textContent.includes('+63 905 616 2133') && !line.querySelector('a')) {
+                    line.innerHTML = '<strong>Phone:</strong> <a href="tel:+639056162133" class="bakery-contact-link">+63 905 616 2133</a>';
+                }
+            });
+
+            const footerContainer = document.querySelector('footer .footer-container');
+            if (footerContainer && !footerContainer.querySelector('.bakery-footer-links')) {
+                const footerLinks = document.createElement('div');
+                footerLinks.className = 'bakery-footer-links';
+                footerLinks.innerHTML = `
+                    <a href="#home">Home</a>
+                    <a href="#products">Products</a>
+                    <a href="#promotions">Promotions</a>
+                    <a href="#order">Order Now</a>
+                    <a href="#contact">Contact</a>
+                `;
+                footerContainer.appendChild(footerLinks);
+            }
+        })();
+    </script>
 
 </body>
 
