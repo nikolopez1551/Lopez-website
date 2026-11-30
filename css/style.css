@@ -263,3 +263,76 @@ footer {
         padding: 0 1.25rem;
     }
 }
+
+.bakery-order-box {
+    max-width: 700px;
+    margin: 1.5rem auto 0 auto;
+    padding: 1.5rem;
+    background-color: var(--bg-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: left;
+}
+
+.bakery-order-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.bakery-order-field label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--secondary);
+    margin-bottom: 0.35rem;
+}
+
+.bakery-order-field select,
+.bakery-order-field input {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--primary);
+    border-radius: 5px;
+    background-color: var(--surface);
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+.bakery-order-summary {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--secondary);
+    font-weight: 600;
+}
+
+.bakery-contact-link {
+    color: var(--primary-hover);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.bakery-contact-link:hover {
+    color: var(--secondary);
+}
+
+.bakery-footer-links {
+    margin-top: 0.75rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.bakery-footer-links a {
+    color: var(--border);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.bakery-footer-links a:hover {
+    color: var(--surface);
+    text-decoration: underline;
+}
